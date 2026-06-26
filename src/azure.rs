@@ -52,9 +52,9 @@ struct ChatCompletionStreamOptions {
 impl AzureCompletions{
     pub fn new() -> Self {
         AzureCompletions {
-            uri: "https://qf4245-sandbox-resource.services.ai.azure.com/openai/v1/chat/completions".to_string(),
+            uri: std::env::var("AZURE_URI").expect("AZURE_URI should be set in env"),
             api_key: std::env::var("AZURE_KEY").expect("AZURE_KEY should be set in env"),
-            model: "gpt-5.4-nano".to_string(),
+            model: std::env::var("AZURE_MODEL").expect("AZURE_MODEL should be set in env"),
             messages: Vec::new(),
             http_client: reqwest::Client::new(),
         }
